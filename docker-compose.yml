@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  data-pipeline:
+    build: .
+    container_name: data-pipeline-container
+    volumes:
+      - ./output:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python data_pipeline.py
+    
